@@ -1,0 +1,181 @@
+stations = [
+    "Solapur",
+    "Mohol",
+    "Tembhurni",
+    "Indapur",
+    "Yavat",
+    "Urali Kanchan",
+    "Loni Kalbhor",
+    "Hadapsar",
+    "Pune"
+]
+
+passengers = []
+seats = []
+boarding_list = []
+destination_list = []
+fares = []
+
+total_fare = 800
+fare_per_segment = total_fare // 8
+
+while True:
+
+    print("\n========================================")
+    print("       SOLAPUR - PUNE BUS SYSTEM")
+    print("========================================")
+
+    print("1. Book Ticket")
+    print("2. Display All Passengers")
+    print("3. Search Passenger")
+    print("4. Display Available Seats")
+    print("5. Display Bus Route")
+    print("6. Exit")
+
+    print("----------------------------------------")
+
+    choice = int(input("Enter your choice: "))
+
+    # BOOK TICKET
+    if choice == 1:
+
+        if len(passengers) >= 40:
+            print("\nAll seats are booked!")
+
+        else:
+            print("\n========== TICKET BOOKING ==========")
+
+            passenger = input("Enter passenger name: ")
+
+            print("\nAvailable Stations:")
+
+            for i in range(9):
+                print(i + 1, ".", stations[i])
+
+            boarding = int(input("\nBoarding station number: "))
+            destination = int(input("Destination station number: "))
+
+            if boarding < 1 or boarding > 9:
+                print("\nInvalid boarding station!")
+
+            elif destination < 1 or destination > 9:
+                print("\nInvalid destination station!")
+
+            elif destination <= boarding:
+                print("\nInvalid route!")
+
+            else:
+                seat = len(passengers) + 1
+
+                distance = destination - boarding
+                fare = distance * fare_per_segment
+
+                boarding_minutes = (boarding - 1) * 75
+                arrival_minutes = (destination - 1) * 75
+
+                boarding_hour = 8 + boarding_minutes // 60
+                boarding_minute = boarding_minutes % 60
+
+                arrival_hour = 8 + arrival_minutes // 60
+                arrival_minute = arrival_minutes % 60
+
+                passengers.append(passenger)
+                seats.append(seat)
+                boarding_list.append(boarding)
+                destination_list.append(destination)
+                fares.append(fare)
+
+                print("\n========================================")
+                print("               BUS TICKET")
+                print("========================================")
+
+                print("Passenger     :", passenger)
+                print("Seat Number   :", seat)
+                print("Boarding      :", stations[boarding - 1])
+                print("Destination   :", stations[destination - 1])
+                print("Boarding Time :", boarding_hour, ":", boarding_minute)
+                print("Arrival Time  :", arrival_hour, ":", arrival_minute)
+                print("Ticket Price  : Rs.", fare)
+
+                print("========================================")
+                print("       HAPPY & SAFE JOURNEY!")
+                print("========================================")
+
+    # DISPLAY ALL PASSENGERS
+    elif choice == 2:
+
+        print("\n========== PASSENGER LIST ==========")
+
+        if len(passengers) == 0:
+            print("No passengers booked yet.")
+
+        else:
+            for i in range(len(passengers)):
+
+                print("\nPassenger Name :", passengers[i])
+                print("Seat Number    :", seats[i])
+                print("Boarding       :", stations[boarding_list[i] - 1])
+                print("Destination    :", stations[destination_list[i] - 1])
+                print("Fare           : Rs.", fares[i])
+
+                print("----------------------------------------")
+
+    # SEARCH PASSENGER
+    elif choice == 3:
+
+        search_name = input("Enter passenger name: ")
+        found = 0
+
+        for i in range(len(passengers)):
+
+            if passengers[i] == search_name:
+
+                print("\nPassenger Found!")
+                print("Name        :", passengers[i])
+                print("Seat Number :", seats[i])
+                print("Boarding    :", stations[boarding_list[i] - 1])
+                print("Destination :", stations[destination_list[i] - 1])
+                print("Fare        : Rs.", fares[i])
+
+                found = 1
+
+        if found == 0:
+            print("\nPassenger not found!")
+
+    # AVAILABLE SEATS
+    elif choice == 4:
+
+        booked = len(passengers)
+        available = 40 - booked
+
+        print("\n========== SEAT STATUS ==========")
+        print("Total Seats     : 40")
+        print("Booked Seats    :", booked)
+        print("Available Seats :", available)
+
+        print("\nAvailable Seat Numbers:")
+
+        for i in range(1, 41):
+
+            if i not in seats:
+                print(i, end=" ")
+
+        print()
+
+    # DISPLAY BUS ROUTE
+    elif choice == 5:
+
+        print("\n========== BUS ROUTE ==========")
+
+        for i in range(9):
+            print(i + 1, ".", stations[i])
+
+    # EXIT
+    elif choice == 6:
+
+        print("\nThank you for using our bus system!")
+        print("Have a safe journey!")
+        break
+
+    else:
+        print("\nInvalid choice! Please try again.")
